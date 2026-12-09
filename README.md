@@ -9,7 +9,7 @@ C'est la partie qu'on voit dans le navigateur.
 | ----------------- | ------------- |
 | Site en ligne     | _à compléter_ |
 | API en ligne      | _à compléter_ |
-| Dépôt back-end    | _à compléter_ |
+| Dépôt back-end    | https://github.com/maneevionda-sketch/vite-gourmand-back.git                      |
 | Gestion de projet | _à compléter_ |
 | Maquette Figma    | https://www.figma.com/proto/ZkJjnfrUHe1b76mjhjsjln/Vite---Gourmand?node-id=3311-2 |
 
