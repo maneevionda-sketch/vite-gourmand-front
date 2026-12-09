@@ -1,0 +1,40 @@
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Navigation principale">
+        <div class="container">
+            <a class="navbar-brand" href="/">Vite &amp; Gourmand</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-principal"
+                aria-controls="nav-principal" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav-principal">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/menus">Nos menus</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/galerie">Galerie</a></li>
+                    <li class="nav-item" data-show="hors-equipe"><a class="nav-link" href="/contact">Contact</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item" data-show="disconnected"><a class="nav-link" href="/signin">Connexion</a></li>
+                    <li class="nav-item" data-show="disconnected"><a class="nav-link" href="/signup">Inscription</a></li>
+
+                    <li class="nav-item dropdown d-none" data-show="connected">
+                        <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">Bonjour <span data-nom-utilisateur></span></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li data-show="connected">
+                                <a class="dropdown-item" href="/mes-messages">Mes messages <span
+                                        class="badge bg-danger badge-messages d-none"></span></a>
+                            </li>
+                            <li data-show="utilisateur"><a class="dropdown-item" href="/mes-commandes">Mes commandes</a></li>
+                            <li data-show="employe"><a class="dropdown-item" href="/admin">Tableau de bord</a></li>
+                            <li data-show="employe"><a class="dropdown-item" href="/admin-menus">Gérer les menus et plats</a></li>
+                            <li><a class="dropdown-item" href="/account">Mon compte</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><button type="button" class="dropdown-item" data-action="logout">Se déconnecter</button></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

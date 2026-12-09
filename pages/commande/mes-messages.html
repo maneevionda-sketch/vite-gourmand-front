@@ -1,0 +1,26 @@
+<!--Mes messages-->
+<section class="container my-5">
+    <h1 class="text-center mb-4">Mes Messages</h1>
+    <output id="msg" class="d-block text-center mb-4"></output>
+    <div id="liste"></div>
+</section>
+
+<!-- Modèle d'une carte message -->
+<template id="message-card-template">
+    <article class="card mb-4 message-card">
+        <div class="card-header">
+            <strong class="message-titre"></strong>
+            <span class="badge message-sens ms-2"></span>
+            <span class="badge bg-danger ms-2 message-nouveau" hidden>Nouveau</span>
+        </div>
+        <div class="card-body">
+            <p class="mb-2 message-email"></p>
+            <p class="mb-2 message-description"></p>
+            <small class="message-date"></small>
+            <div class="d-flex flex-wrap gap-2 mt-3 message-boutons">
+                <a class="btn btn-primary message-btn-repondre">Répondre</a>
+                <button type="button" class="btn btn-outline-danger message-btn-supprimer">Supprimer</button>
+            </div>
+        </div>
+    </article>
+</template>

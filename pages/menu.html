@@ -1,0 +1,65 @@
+<!--Big title-->
+<div class="hero-scene text-center text-white">
+    <div class="hero-scene-content">
+        <h1 class="text-center mb-4">Nos menus</h1>
+        <div class="text-center pt-4"></div>
+    </div>
+</div>
+
+<!--Menu-->
+<div class="container my-5">
+    <form id="form-filtres" class="row g-3 mb-4 bg-light p-3 rounded" aria-label="Filtrer les menus">
+        <div class="col-6 col-lg-2">
+            <label for="f-prix-max" class="form-label">Prix maximum (€)</label>
+            <input type="number" class="form-control" id="f-prix-max" name="prix_max" min="0" step="1" />
+        </div>
+        <div class="col-6 col-lg-2">
+            <label for="f-min" class="form-label">Prix à partir de (€)</label>
+            <input type="number" class="form-control" id="f-min" name="fourchette_min" min="0" step="1" />
+        </div>
+        <div class="col-6 col-lg-2">
+            <label for="f-max" class="form-label">jusqu'à (€)</label>
+            <input type="number" class="form-control" id="f-max" name="fourchette_max" min="0" step="1" />
+        </div>
+        <div class="col-6 col-lg-2">
+            <label for="f-theme" class="form-label">Thème</label>
+            <select class="form-select" id="f-theme" name="theme"></select>
+        </div>
+        <div class="col-6 col-lg-2">
+            <label for="f-regime" class="form-label">Régime</label>
+            <select class="form-select" id="f-regime" name="regime"></select>
+        </div>
+        <div class="col-6 col-lg-2">
+            <label for="f-personnes" class="form-label">Nombre de personnes minimum</label>
+            <input type="number" class="form-control" id="f-personnes" name="personnes_min" min="1" step="1" />
+        </div>
+        <div class="col-12">
+            <button type="reset" class="btn btn-secondary">Réinitialiser les filtres</button>
+        </div>
+    </form>
+
+    <output id="menus-compteur" aria-live="polite"></output>
+    <div id="menus-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
+</div>
+
+<!-- Modèle d'une carte menu -->
+
+<template id="menu-card-template">
+    <div class="col">
+        <article class="card h-100 menu-card">
+            <img class="card-img-top object-fit-cover menu-photo" style="height: 200px" alt="" />
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title menu-titre"></h2>
+                <p class="mb-2">
+                    <span class="badge bg-secondary menu-theme"></span>
+                    <span class="badge bg-dark menu-regime"></span>
+                    <span class="badge bg-danger menu-epuise" hidden>Épuisé</span>
+                </p>
+                <p class="card-text menu-description"></p>
+                <p class="mt-auto mb-2">À partir de <strong class="menu-personnes"></strong> : <span
+                        class="prix fw-bold menu-prix"></span></p>
+                <a class="btn btn-primary menu-lien">Voir le détail</a>
+            </div>
+        </article>
+    </div>
+</template>

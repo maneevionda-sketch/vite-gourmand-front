@@ -1,0 +1,80 @@
+<!--Big title-->
+<div class="hero-scene text-center text-white">
+    <div class="hero-scene-content">
+        <p>Julie et José, traiteurs à Bordeaux depuis 25 ans, vous présentent</p>
+        <h1>Vite &amp; Gourmand</h1>
+        <div class="text-center pt-4">
+            <a href="/menus" class="btn btn-primary">Découvrir nos menus</a>
+        </div>
+    </div>
+</div>
+<!-- Présentation de l'entreprise -->
+<article>
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Bienvenue chez Vite &amp; Gourmand</h2>
+        <div class="row row-cols-1 row-cols-md-2 align-items-center g-4">
+            <div class="col">
+                <p>
+                    Vite &amp; Gourmand, c'est l'histoire de deux passionnés, Julie et José. Depuis 25 ans à Bordeaux,
+                    nous préparons vos repas pour tous vos événements : un simple déjeuner entre
+                    amis, Noël, Pâques ou encore une grande fête de famille. Nos menus évoluent sans cesse pour vous
+                    surprendre à chaque occasion.
+                </p>
+                <div class="pt-2">
+                    <a href="/menus" class="btn btn-primary">Nos menus</a>
+                </div>
+            </div>
+            <div class="col">
+                <img class="w-100 rounded" src="/assets/images/menu-classique.jpg" alt="Menu classique" />
+            </div>
+        </div>
+    </div>
+</article>
+
+<!-- Le professionnalisme de l'équipe -->
+<article class="section-sombre">
+    <div class="container py-5">
+        <h2 class="text-center text-white mb-4">Une équipe à votre service</h2>
+        <div class="row row-cols-1 row-cols-md-2 align-items-center g-4">
+            <div class="col">
+                <img class="w-100 rounded" src="/assets/images/menu-noel.jpg" alt="Menu de Noël" />
+            </div>
+            <div class="col">
+                <p>
+                    Chaque plat est préparé avec des produits frais, de saison et choisis avec soin. Notre équipe
+                    s'occupe de tout, de la préparation à la livraison, pour que vous profitiez de votre
+                    événement l'esprit tranquille.
+                </p>
+                <div class="pt-2">
+                    <a href="/galerie" class="btn btn-primary">Voir la galerie</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</article>
+
+<!-- Modèle d'une carte avis, pour "Ils nous ont fait confiance" -->
+<template id="avis-card-template">
+    <div class="col">
+        <figure class="border rounded p-3 h-100 mb-0">
+            <div class="text-primary avis-etoiles"></div>
+            <blockquote class="mb-2 avis-commentaire"></blockquote>
+            <figcaption class="small avis-auteur"></figcaption>
+        </figure>
+    </div>
+</template>
+
+<!-- Les avis clients validés par l'équipe -->
+<article>
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Ils nous ont fait confiance</h2>
+        <!-- Les avis validés seront ajoutés ici dans #avis-list -->
+        <div class="text-center col-12" id="avis-list">
+            <p>Les avis de nos clients apparaîtront ici une fois validés par notre équipe.</p>
+        </div>
+        <div class="text-center pt-4">
+            <a href="/signin" class="btn btn-primary" data-show="disconnected">Connectez-vous pour commander</a>
+            <a href="/commander" class="btn btn-primary d-none" data-show="connected">Commander un menu</a>
+        </div>
+    </div>
+</article>

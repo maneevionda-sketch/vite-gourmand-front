@@ -1,0 +1,69 @@
+import { getUser, getRole, getToken } from "/assets/js/auth.js";
+import { lireMessages, majBadgeMessages } from "/assets/js/messages.js";
+
+const liste = document.getElementById("liste");
+const msg = document.getElementById("msg");
+const template = document.getElementById("message-card-template");
+
+const monEmail = getUser()?.email?.toLowerCase();
+const roleNettoye = (getRole() || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const estPersonnel = ["employe", "employee", "admin", "administrateur", "gerant", "gerante"].includes(roleNettoye);
+
+if (estPersonnel) {
+    const titre = document.querySelector(".hero-scene h1");
+    if (titre) titre.textContent = "Messages reçus";
+}
+
+async function afficher() {
+    liste.replaceChildren();
+    msg.textContent = "";
+
+    let visibles = [];
+
+    if (estPersonnel) {
+        // Camille voit les messages REÇUS en base
+        const reponse = await fetch('http://localhost:8000/api/contact', {
+            headers: { 'Authorization': 'Bearer ' + getToken() }
+        });
+        if (!reponse.ok) {
+            msg.textContent = "Accès réservé au gérant et aux employés.";
+            return;
+        }
+        const data = await reponse.json();
+        visibles = (data.messages || []).map(m => ({ ...m, date: m.date_message, sens: "Reçu" }));
+    } else {
+        // Cliente voit les messages qu'ELLE a envoyés, gardés en localStorage
+        visibles = lireMessages().filter((m) => m.auteur && m.auteur === monEmail)
+            .map(m => ({ ...m, sens: "Envoyé par vous" }));
+    }
+
+    if (visibles.length === 0) {
+        msg.textContent = estPersonnel ? "Aucun message reçu pour le moment." : "Vous n'avez aucun message pour le moment.";
+        majBadgeMessages();
+        return;
+    }
+
+    [...visibles].reverse().forEach((m) => {
+        const carte = template.content.cloneNode(true);
+        carte.querySelector(".message-titre").textContent = m.titre;
+        carte.querySelector(".message-email").textContent = estPersonnel ? `De : ${m.email}` : m.email;
+        carte.querySelector(".message-description").textContent = m.description;
+        carte.querySelector(".message-date").textContent = m.date;
+        carte.querySelector(".message-sens").textContent = m.sens;
+        carte.querySelector(".message-sens").className = m.sens === "Reçu" ? "badge bg-success message-sens" : "badge bg-primary message-sens";
+
+        if (estPersonnel) {
+            carte.querySelector(".message-btn-repondre").href =
+                `mailto:${m.email}?subject=${encodeURIComponent("Re: " + m.titre)}`;
+        } else {
+            // une cliente ne répond pas à son propre message
+            carte.querySelector(".message-btn-repondre").remove();
+        }
+        carte.querySelector(".message-btn-supprimer")?.remove();
+        liste.appendChild(carte);
+    });
+
+    majBadgeMessages();
+}
+
+afficher();

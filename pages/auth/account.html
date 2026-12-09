@@ -1,0 +1,28 @@
+<!--Mon compte -->
+<div class="container my-5">
+    <h1 class="mb-0">Mon compte</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <output id="account-message"></output>
+            <form id="form-account" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6"><label for="ac-nom" class="form-label">Nom</label><input type="text" class="form-control" id="ac-nom" required /></div>
+                    <div class="col-md-6"><label for="ac-prenom" class="form-label">Prénom</label><input type="text" class="form-control" id="ac-prenom" required /></div>
+                    <div class="col-md-6"><label for="ac-email" class="form-label">Email (identifiant)</label><input type="email" class="form-control" id="ac-email" readonly /></div>
+                    <div class="col-md-6"><label for="ac-gsm" class="form-label">Télephone</label><input type="tel" class="form-control" id="ac-gsm" required /></div>
+                    <div class="col-12"><label for="ac-adresse" class="form-label">Adresse postale</label><input type="text" class="form-control" id="ac-adresse" required /></div>
+                    <div class="col-md-3"><label for="ac-cp" class="form-label">Code postal</label><input type="text" class="form-control" id="ac-cp" required /></div>
+                    <div class="col-md-5"><label for="ac-ville" class="form-label">Ville</label><input type="text" class="form-control" id="ac-ville" required /></div>
+                    <div class="col-md-4"><label for="ac-pays" class="form-label">Pays</label><input type="text" class="form-control" id="ac-pays" required /></div>
+                    <div class="col-12">
+                        <label for="ac-mdp-actuel" class="form-label">Mot de passe actuel (obligatoire si tu changes de mot de passe)</label>
+                        <input type="password" class="form-control" id="ac-mdp-actuel" autocomplete="current-password" />
+                        <label for="ac-mdp" class="form-label">Nouveau mot de passe (laisser vide pour ne pas le changer)</label>
+                        <input type="password" class="form-control" id="ac-mdp" autocomplete="new-password" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-4">Enregistrer mes informations</button>
+            </form>
+        </div>
+    </div>
+</div>

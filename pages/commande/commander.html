@@ -1,0 +1,100 @@
+<div class="container my-5">
+    <h1 class="text-center mb-4">Commander un menu</h1>
+    <div id="cmd-message" role="alert"></div>
+    <form id="form-commande" novalidate>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <fieldset class="mb-4">
+                    <legend class="h4">1. Vos informations</legend>
+                    <p class="small">Remplies depuis votre compte.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6"><label for="cmd-nom" class="form-label">Nom</label><input type="text" class="form-control" id="cmd-nom" readonly /></div>
+                        <div class="col-md-6"><label for="cmd-prenom" class="form-label">Prénom</label><input type="text" class="form-control" id="cmd-prenom" readonly /></div>
+                        <div class="col-md-6"><label for="cmd-email" class="form-label">Email</label><input type="email" class="form-control" id="cmd-email" readonly /></div>
+                        <div class="col-md-6"><label for="cmd-gsm" class="form-label">Téléphone</label><input type="tel" class="form-control" id="cmd-gsm" required /></div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="mb-4">
+                    <legend class="h4">2. La prestation</legend>
+                    <div class="row g-3">
+                        <div class="col-12"><label for="cmd-adresse" class="form-label">Adresse de livraison</label><input type="text" class="form-control" id="cmd-adresse" required /></div>
+                        <div class="col-md-4"><label for="cmd-cp" class="form-label">Code postal</label><input type="text" class="form-control" id="cmd-cp" inputmode="numeric" required /></div>
+                        <div class="col-md-8"><label for="cmd-ville" class="form-label">Ville</label><input type="text" class="form-control" id="cmd-ville" required /></div>
+                        <div class="col-12 d-none" id="bloc-km">
+                            <label for="cmd-km" class="form-label">Distance depuis Bordeaux (km)</label>
+                            <input type="number" class="form-control" id="cmd-km" min="0" step="1" value="0" aria-describedby="aide-km" />
+                            <div id="aide-km" class="form-text">Livraison hors Bordeaux : 5 € + 0,59 € par kilomètre.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cmd-date" class="form-label">Date de la prestation</label><input type="date" class="form-control" id="cmd-date" min="2026-01-01" max="2040-12-31" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="cmd-heure" class="form-label">Heure de livraison souhaitée</label><input type="time" class="form-control" id="cmd-heure" min="08:30" max="18:00" required />
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend class="h4">3. Menu et nombre de personnes</legend>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="cmd-menu" class="form-label">Menu choisi</label
+                            ><select class="form-select" id="cmd-menu" required></select>
+                        </div>
+                        <div class="col-12" id="cmd-conditions"></div>
+                        <div class="col-md-6">
+                            <label for="cmd-nb" class="form-label">Nombre de personnes</label>
+                            <input type="number" class="form-control" id="cmd-nb" min="1" step="1" aria-describedby="aide-nb" required />
+                            <div id="aide-nb" class="form-text"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="cmd-materiel" />
+                                <label for="cmd-materiel" class="form-check-label"
+                                    >Je souhaite emprunter du matériel (vaisselle, chafing dishes). À rendre sous 10 jours ouvrés, sinon 600 € de frais (voir les <a href="/cgv">CGV</a>).</label
+                                >
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="cmd-lu" required />
+                                <label for="cmd-lu" class="form-check-label">J'ai lu les conditions de ce menu.</label>
+                            </div>
+                            <div id="cmd-lu-erreur" class="text-danger"></div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="col-lg-5">
+                <aside class="card sticky-top" style="top: 1rem" aria-label="Récapitulatif du prix">
+                    <div class="card-body">
+                        <h2 class="h4">Récapitulatif</h2>
+                        <div id="recap" aria-live="polite"><p>Choisissez un menu pour voir le prix.</p></div>
+                        <div class="d-grid"><button type="submit" class="btn btn-primary">Valider la commande</button></div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </form>
+</div>
+<!-- Modèle du récapitulatif du prix, pour Commander -->
+<template id="recap-template">
+    <dl class="row mb-3">
+        <dt class="col-7 fw-normal recap-menu"></dt>
+        <dd class="col-5 text-end recap-prix-menu"></dd>
+        <dt class="col-7 fw-normal recap-reduction-label" hidden>Réduction 10 %</dt>
+        <dd class="col-5 text-end recap-reduction" hidden></dd>
+        <dt class="col-7 fw-normal">Livraison</dt>
+        <dd class="col-5 text-end recap-livraison"></dd>
+        <dt class="col-7 border-top pt-2">Total</dt>
+        <dd class="col-5 text-end border-top pt-2 prix fw-bold fs-5 recap-total"></dd>
+    </dl>
+</template>
+<!-- Modèle des conditions du menu, pour Commander -->
+<template id="conditions-template">
+    <div class="alert alert-warning border-warning border-3" role="note">
+        <strong>Conditions de ce menu :</strong> <span class="conditions-texte"></span><br />Délai minimum : <strong class="conditions-delai"></strong> avant la prestation.
+    </div>
+</template>

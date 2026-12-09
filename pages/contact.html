@@ -1,0 +1,33 @@
+<!--Big title-->
+<div class="hero-scene text-center text-white">
+    <div class="hero-scene-content">
+        <h1>Nous contacter</h1>
+        <div class="text-center pt-4">
+            <a href="/menus" class="btn btn-primary">Découvrir nos menus</a>
+        </div>
+    </div>
+</div>
+<!-- Contact -->
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <output id="contact-message"></output>
+            <form id="contact-form" novalidate>
+                <div class="mb-3">
+                    <label for="contact-titre" class="form-label">Titre</label>
+                    <input type="text" class="form-control" id="contact-titre" maxlength="100" required />
+                </div>
+                <div class="mb-3">
+                    <label for="contact-email" class="form-label">Votre email (pour vous répondre)</label>
+                    <input type="email" class="form-control" id="contact-email" autocomplete="email" required />
+                </div>
+                <div class="mb-3">
+                    <label for="contact-description" class="form-label">Description</label>
+                    <textarea class="form-control" id="contact-description" rows="5" maxlength="2000"
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer le message</button>
+            </form>
+        </div>
+    </div>
+</div>

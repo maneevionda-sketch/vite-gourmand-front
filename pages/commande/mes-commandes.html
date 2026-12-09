@@ -1,0 +1,117 @@
+<!--Mes commandes-->
+<div class="container my-5">
+    <h1 class="text-center mb-4">Mes commandes</h1>
+    <output id="msg"></output>
+    <div id="liste"></div>
+</div>
+
+<!-- Modèle d'une carte commande, pour Mes commandes -->
+<template id="commande-card-template">
+    <article class="card mb-4 commande-card">
+        <div class="card-header d-flex justify-content-between flex-wrap gap-2"><strong
+                class="commande-numero"></strong><span class="badge commande-statut"></span></div>
+        <div class="card-body">
+            <p class="mb-2 commande-infos"></p>
+            <p class="mb-2 commande-prix"></p>
+            <div class="alert alert-warning commande-alerte-materiel" hidden role="alert">
+                Merci de rendre le matériel prêté sous 10 jours ouvrés, sinon 600 € de frais seront facturés (voir les
+                CGV). Pour le rendre, contactez-nous.
+            </div>
+            <div class="d-flex flex-wrap gap-2 commande-boutons">
+                <button type="button" class="btn btn-secondary commande-btn-modifier" data-bs-toggle="collapse"
+                    aria-expanded="false">Modifier</button>
+                <button type="button" class="btn btn-danger commande-btn-annuler">Annuler la commande</button>
+                <button type="button" class="btn btn-secondary commande-btn-suivi" data-bs-toggle="collapse"
+                    aria-expanded="false">Suivi de la commande</button>
+            </div>
+            <div class="commande-formulaire"></div>
+            <div class="commande-suivi"></div>
+            <div class="commande-avis"></div>
+        </div>
+    </article>
+</template>
+<!-- Modèle du formulaire Modifier, pour Mes commandes -->
+<template id="form-edit-template">
+    <div class="collapse mt-3 form-edit-wrap">
+        <form class="form-edit border rounded p-3" novalidate>
+            <p class="small mb-2">Le menu ne peut pas être modifié : annulez la commande pour en choisir un autre.</p>
+            <div class="row g-2">
+                <div class="col-12">
+                    <label class="form-label">Adresse
+                        <input class="form-control edit-adresse" required />
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Code postal
+                        <input class="form-control edit-cp" required />
+                    </label>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label">Ville
+                        <input class="form-control edit-ville" required />
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Distance depuis Bordeaux (km)
+                        <input type="number" min="0" class="form-control edit-km" />
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Date
+                        <input type="date" class="form-control edit-date" required />
+                    </label>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Heure
+                        <input type="time" class="form-control edit-heure" required />
+                    </label>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label"><span class="edit-nb-label">Nombre de personnes</span>
+                        <input type="number" class="form-control edit-nb" required />
+                    </label>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input edit-mat" />
+                            Prêt de matériel
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Enregistrer les modifications</button>
+        </form>
+    </div>
+</template>
+<!-- Modèle du suivi, pour Mes commandes -->
+<template id="suivi-template">
+    <div class="collapse mt-3 suivi-wrap">
+        <h3 class="h6">Suivi de la commande</h3>
+        <ol class="mb-0 suivi-liste"></ol>
+    </div>
+</template>
+<!-- Modèle du formulaire Avis, pour Mes commandes -->
+<template id="form-avis-template">
+    <form class="form-avis border rounded p-3 mt-3" novalidate>
+        <h3 class="h6">Donnez votre avis</h3>
+        <div class="mb-2">
+            <label class="form-label">Note
+                <select class="form-select avis-note">
+                    <option value="">Choisir</option>
+                    <option value="5">5 / 5</option>
+                    <option value="4">4 / 5</option>
+                    <option value="3">3 / 5</option>
+                    <option value="2">2 / 5</option>
+                    <option value="1">1 / 5</option>
+                </select>
+            </label>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Commentaire
+                <textarea class="form-control avis-com" rows="3" maxlength="1000"></textarea>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Envoyer mon avis</button>
+    </form>
+</template>

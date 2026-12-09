@@ -1,0 +1,129 @@
+<!-- Menu admin -->
+<div class="container my-5">
+    <div class="d-flex justify-content-between flex-wrap gap-2 mb-4">
+        <h1 class="mb-0">Gestion des menus et des plats</h1>
+        <a href="/admin" class="btn btn-secondary">Retour au tableau de bord</a>
+    </div>
+    <output id="gestion-message"></output>
+
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <button class="nav-link active" id="btn-tab-menus" data-bs-toggle="tab" data-bs-target="#tab-menus" type="button" role="tab" aria-controls="tab-menus" aria-selected="true">Menus</button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="btn-tab-plats" data-bs-toggle="tab" data-bs-target="#tab-plats" type="button" role="tab" aria-controls="tab-plats" aria-selected="false">Plats</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- MENUS -->
+        <div class="tab-pane fade show active" id="tab-menus" role="tabpanel" aria-labelledby="btn-tab-menus">
+            <div class="table-responsive mb-4">
+                <table class="table align-middle">
+                    <caption class="visually-hidden">
+                        Liste des menus
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Menu</th>
+                            <th scope="col">Thème</th>
+                            <th scope="col">Régime</th>
+                            <th scope="col">Min.</th>
+                            <th scope="col">Prix</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-menus"></tbody>
+                </table>
+            </div>
+
+            <h2 class="h4" id="titre-form-menu">Ajouter un menu</h2>
+            <form id="form-menu" novalidate>
+                <input type="hidden" id="m-id" />
+                <div class="row g-3">
+                    <div class="col-md-8"><label for="m-titre" class="form-label">Titre</label><input class="form-control" id="m-titre" maxlength="100" required /></div>
+                    <div class="col-md-4">
+                        <label for="m-prix" class="form-label">Prix pour le nombre minimum (€)</label><input type="number" class="form-control" id="m-prix" min="1" step="0.01" required />
+                    </div>
+                    <div class="col-12"><label for="m-desc" class="form-label">Description</label><textarea class="form-control" id="m-desc" rows="2" required></textarea></div>
+                    <div class="col-md-3">
+                        <label for="m-theme" class="form-label">Thème</label
+                        ><select class="form-select" id="m-theme"></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="m-regime" class="form-label">Régime</label
+                        ><select class="form-select" id="m-regime"></select>
+                    </div>
+                    <div class="col-md-2"><label for="m-min" class="form-label">Personnes min.</label><input type="number" class="form-control" id="m-min" min="1" step="1" required /></div>
+                    <div class="col-md-2"><label for="m-stock" class="form-label">Stock</label><input type="number" class="form-control" id="m-stock" min="0" step="1" required /></div>
+                    <div class="col-md-2"><label for="m-delai" class="form-label">Délai (jours)</label><input type="number" class="form-control" id="m-delai" min="0" step="1" required /></div>
+                    <div class="col-12">
+                        <label for="m-cond" class="form-label">Conditions (délai de commande, stockage...)</label><textarea class="form-control" id="m-cond" rows="2" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label for="m-images-file" class="form-label">Choisir une photo depuis la page</label>
+                        <input type="file" id="m-images-file" class="form-control" accept="image/*" multiple />
+                        <small id="m-images-info" class="text-muted">Choisis une photo, elle sera envoyée dans assets/images toute seule.</small>
+                    </div>
+
+                    <div class="col-12">
+                        <p class="form-label">Photos actuelles du menu</p>
+                        <div id="m-photos-actuelles" class="d-flex flex-wrap gap-2"></div>
+                        <small class="text-muted">La 1ère photo sera celle affichée sur la liste des menus.</small>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="h6">Plats proposés (un plat peut être dans plusieurs menus)</legend>
+                            <div id="m-plats" class="row row-cols-1 row-cols-md-3 g-2"></div>
+                        </fieldset>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3" id="btn-menu-submit">Enregistrer le menu</button>
+                <button type="button" class="btn btn-secondary mt-3 d-none" id="btn-menu-annuler">Annuler la modification</button>
+            </form>
+        </div>
+
+        <!-- PLATS -->
+        <div class="tab-pane fade" id="tab-plats" role="tabpanel" aria-labelledby="btn-tab-plats">
+            <div class="table-responsive mb-4">
+                <table class="table align-middle">
+                    <caption class="visually-hidden">
+                        Liste des plats
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Plat</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Allergènes</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-plats"></tbody>
+                </table>
+            </div>
+
+            <h2 class="h4" id="titre-form-plat">Ajouter un plat</h2>
+            <form id="form-plat" novalidate>
+                <input type="hidden" id="p-id" />
+                <div class="row g-3">
+                    <div class="col-md-8"><label for="p-nom" class="form-label">Nom du plat</label><input class="form-control" id="p-nom" maxlength="100" required /></div>
+                    <div class="col-md-4">
+                        <label for="p-type" class="form-label">Type</label
+                        ><select class="form-select" id="p-type"></select>
+                    </div>
+                    <div class="col-12"><label for="p-desc" class="form-label">Description</label><textarea class="form-control" id="p-desc" rows="2"></textarea></div>
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="h6">Allergènes</legend>
+                            <div id="p-allergenes" class="row row-cols-2 row-cols-md-4 g-2"></div>
+                        </fieldset>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Enregistrer le plat</button>
+                <button type="button" class="btn btn-secondary mt-3 d-none" id="btn-plat-annuler">Annuler la modification</button>
+            </form>
+        </div>
+    </div>
+</div>

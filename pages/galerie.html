@@ -1,0 +1,26 @@
+<!--Big title-->
+<div class="hero-scene text-center text-white">
+    <div class="hero-scene-content">
+        <h1>Galerie</h1>
+        <div class="text-center pt-4">
+            <a href="/menus" class="btn btn-primary">Découvrir nos menus</a>
+        </div>
+    </div>
+</div>
+<!-- Galerie -->
+<div class="container my-5">
+    <div id="galerie" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"></div>
+</div>
+<!-- Modèle d'une photo de galerie, un clic ouvre le menu -->
+<template id="galerie-item-template">
+    <div class="col">
+        <a class="text-decoration-none galerie-lien">
+            <div class="gallery-item">
+                <img class="galerie-photo" alt="" />
+                <div class="gallery-overlay">
+                    <h2 class="h5 titre-image galerie-titre"></h2>
+                </div>
+            </div>
+        </a>
+    </div>
+</template>

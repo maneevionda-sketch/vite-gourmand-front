@@ -1,0 +1,455 @@
+@import "_custom";
+
+// réglages complémentaires (avant bootstrap pour être pris en compte)
+$font-family-sans-serif: "Poppins", sans-serif;
+$font-size-base: 1.125rem;
+$enable-transitions: false; 
+
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+//Base
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+
+main,
+#main-page {
+    flex: 1;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+
+:focus-visible {
+    outline: 3px solid $dark;
+    outline-offset: 2px;
+}
+
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    z-index: 10000;
+    background: $dark;
+    color: white;
+    padding: 0.75rem 1rem;
+
+    &:focus {
+        top: 0;
+    }
+}
+
+//Navbar et footer 
+.navbar {
+    background-color: $dark;
+
+    .navbar-brand {
+        font-family: $headings-font-family;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .nav-link {
+        color: white;
+
+        &:hover,
+        &:focus,
+        &.active {
+            color: $secondary;
+        }
+    }
+}
+
+.footer,
+footer {
+    position: static;
+    background-color: $dark;
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+
+    a {
+        color: $secondary;
+
+        &:hover,
+        &:focus {
+            color: white;
+        }
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}
+
+//Hero 
+.hero-scene {
+    margin-bottom: 15px;
+    position: relative;
+    background-color: $dark; // couleur de secours si l'image ne charge pas
+    color: white;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        // calque sombre + image (plus léger qu'un filtre)
+        background-image:
+            linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+            url(../images/FondHeroScene.jpg);
+        background-size: cover;
+        background-position: center;
+        z-index: 0;
+    }
+
+    .hero-scene-content {
+        position: relative;
+        z-index: 1;
+        height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 1rem;
+    }
+}
+
+
+.section-sombre {
+    background-color: $dark;
+    color: white;
+}
+
+.section-title {
+    text-align: center;
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+}
+
+// Galerie
+.gallery-item {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    border-radius: $border-radius;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+        opacity: 0;
+        z-index: 1;
+
+        .titre-image {
+            color: white;
+            margin: 0;
+        }
+    }
+
+    .action-image-buttons {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 8px;
+        display: flex;
+        justify-content: space-between;
+        opacity: 0;
+        z-index: 2;
+        
+
+
+    &:hover,
+    &:focus-within {
+
+        .gallery-overlay,
+        .action-image-buttons {
+            opacity: 1;
+        }
+    }
+}
+}
+
+// sur tactile i n'y a pas de survol , on affiche toujours les boutons
+@media (hover: none) {
+    .gallery-item {
+
+        .gallery-overlay,
+        .action-image-buttons {
+            opacity: 1;
+        }
+    }
+
+    .menu-item .admin-actions {
+        opacity: 1;
+    }
+}
+
+//Carte 
+.menu-item,
+.menu-item * {
+    overflow-wrap: anywhere;
+    word-break: normal;
+    min-width: 0;
+}
+
+.menu-item {
+    padding: 1.5rem;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+
+    .menu-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 0;
+            flex: 1;
+        }
+
+        .prix {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+    }
+
+    .description {
+        color: #666;
+        font-style: italic;
+    }
+
+    .admin-actions {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        opacity: 0;
+    }
+
+    &:hover .admin-actions,
+    &:focus-within .admin-actions {
+        opacity: 1;
+    }
+}
+
+.prix {
+    color: $accent-texte;
+}
+
+.menu-card {
+    height: 100%;
+    border: 1px solid #ddd;
+    background: white;
+
+    &:hover {
+        border-color: $primary;
+    }
+
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+}
+
+.avis-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-left: 4px solid $primary;
+    padding: 1.25rem;
+
+    .avis-auteur {
+        font-weight: bold;
+        color: $primary;
+    }
+
+    .avis-note {
+        color: #8a6100; // étoiles assez foncées pour le contraste
+    }
+}
+
+.carousel-photo {
+    height: 300px;
+    object-fit: cover;
+}
+
+.conditions-menu {
+    background-color: #fff8e1;
+    border: 1px solid #8a6d3b !important;
+    border-left: 1px solid #8a6d3b !important;
+    padding: 1rem 1.25rem;
+    color: $black;
+    font-weight: 600;
+}
+
+    
+    .suivi-commande {
+        list-style: none;
+        padding: 0;
+        border-left: 3px solid $secondary;
+
+        li {
+            padding: 0.5rem 0 0.5rem 1rem;
+        }
+    }
+
+    //Statuts
+    .statut {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: $border-radius;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: white;
+        background-color: $dark;
+
+        &.statut-attente {
+            background-color: #595f64;
+        }
+
+        &.statut-accepte {
+            background-color: $primary;
+        }
+
+        &.statut-preparation {
+            background-color: #0a58ca;
+        }
+
+        &.statut-livraison {
+            background-color: #6f42c1;
+        }
+
+        &.statut-livre {
+            background-color: #0f766e;
+        }
+
+        &.statut-materiel {
+            background-color: #8a4b08; 
+        }
+
+        &.statut-terminee {
+            background-color: #146c43;
+        }
+
+        &.statut-annule {
+            background-color: #b02a37;
+        }
+    }
+
+    .allreservations {
+        a {
+            display: block;
+            color: black;
+            padding: 10px;
+        }
+    }
+    //Statistiques
+#tab-stats {
+    table {
+        th:not(:first-child),
+        td:not(:first-child) {
+            text-align: right;
+        }
+    }
+
+    
+    canvas {
+        max-width: 100%;
+    }
+}
+
+    //Modale
+    .modal-admin {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+
+        &.show {
+            display: flex;
+        }
+    }
+
+    .modal-admin-content {
+        background: white;
+        padding: 25px;
+        border-radius: $border-radius;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    //Formulaires
+    .form-control.is-valid,
+    .form-select.is-valid {
+        border: 2px solid #198754;
+        background-color: #f0fff4;
+    }
+
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border: 2px solid #dc3545;
+        background-color: #fff5f5;
+    }
+
+    // messages sous les champs (la couleur vient de bootstrap)
+    form .text-danger,
+    form .text-success {
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+    }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        background-color: #fff;
+        border: 1.5px solid #333;
+        box-shadow: none !important;
+        cursor: pointer;
+        opacity: 1;
+
+        &:checked {
+            background-color: $accent;
+            border-color: $accent;
+        }
+    }
+
+    // Mobile 
+    @media (max-width: 767px) {
+        .hero-scene .hero-scene-content {
+            height: 220px;
+        }
+
+        .gallery-item {
+            height: 200px;
+        }
+    }
