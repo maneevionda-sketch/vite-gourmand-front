@@ -87,11 +87,13 @@ formFiltre.addEventListener("reset", () => setTimeout(chargerCommandes));
 formFiltre.addEventListener("submit", (e) => e.preventDefault());
 champ("liste-commandes").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-action='statut']");
-    if (!b) return;
+    if (!b || b.disabled) return;
+    b.disabled = true;
     const reponse = await api.put("/commandes/" + b.dataset.id + "/statut", { statut: b.dataset.statut });
     info(reponse, "Statut mis à jour (le client est prévenu par mail si besoin).");
     await chargerCommandes();
 });
+
 champ("liste-commandes").addEventListener("submit", async (e) => {
     e.preventDefault();
     const id = e.target.dataset.id;
@@ -193,7 +195,7 @@ async function chargerEmployes() {
     }
     for (const u of data) {
         const copie = modeleEmploye.content.cloneNode(true);
-        copie.querySelector(".employe-email").textContent = u.email;
+        copie.querySelector(".employe-email").textContent = (u.prenom ? u.prenom + " " + u.nom + " - " : "") + u.email;
         const badge = copie.querySelector(".employe-badge");
         badge.className = "badge " + (u.actif ? "bg-success" : "bg-secondary");
         badge.textContent = u.actif ? "actif" : "désactivé";
@@ -212,14 +214,16 @@ champ("liste-employes").addEventListener("click", async (e) => {
 });
 champ("form-employe").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const prenom = champ("emp-prenom");
+    const nom = champ("emp-nom");
     const email = champ("emp-email");
     const mdp = champ("emp-mdp");
-    if (![valider(email, REGEX_EMAIL.test(email.value), "Email invalide."), valider(mdp, REGEX_MDP.test(mdp.value), MSG_MDP)].every(Boolean)) return;
-    const reponse = await api.post("/admin/employes", { email: email.value.trim(), password: mdp.value });
+    if (![valider(prenom, prenom.value.trim().length >= 2, "Le prénom est obligatoire."), valider(nom, nom.value.trim().length >= 2, "Le nom est obligatoire."), valider(email, REGEX_EMAIL.test(email.value), "Email invalide."), valider(mdp, REGEX_MDP.test(mdp.value), MSG_MDP)].every(Boolean)) return;
+    const reponse = await api.post("/admin/employes", { prenom: prenom.value.trim(), nom: nom.value.trim(), email: email.value.trim(), password: mdp.value });
     info(reponse, "Compte employé créé : il reçoit un mail, sans le mot de passe.");
     if (reponse.ok) {
         e.target.reset();
-        [email, mdp].forEach((i) => i.classList.remove("is-valid", "is-invalid"));
+        [prenom, nom, email, mdp].forEach((i) => i.classList.remove("is-valid", "is-invalid"));
         void chargerEmployes();
     }
 });
@@ -296,7 +300,7 @@ async function chargerCA() {
     commandesList = commandesList.filter((c) => {
         if (titreMenuChoisi && c.menu_titre !== titreMenuChoisi) return false;
         if (c.statut === "annulée" || c.statut === "annulee") return false;
-        const dateC = String(c.date_prestation || "").slice(0, 10);
+        const dateC = String(c.date_commande || "").slice(0, 10);
         if (dateDu && dateC && dateC < dateDu) return false;
         if (dateAu && dateC && dateC > dateAu) return false;
         return true;

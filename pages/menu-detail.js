@@ -1,5 +1,6 @@
 import { api } from "/assets/js/api.js";
 import { euro, getParam, TYPES_PLAT } from "/assets/js/script.js";
+import { getRole } from "/assets/js/auth.js";
 
 const zone = document.getElementById("detail");
 const carouselItemModele = document.getElementById("carousel-item-template");
@@ -7,15 +8,10 @@ const groupeModele = document.getElementById("plat-groupe-template");
 const platModele = document.getElementById("plat-item-template");
 const conditionsModele = document.getElementById("conditions-template");
 
-function lireUtilisateur() {
-  try { return JSON.parse(localStorage.getItem("vg_user") || "{}"); }
-  catch (e) { return {}; }
-}
-const u = lireUtilisateur();
-const email = String(u.email || "").toLowerCase();
-const isAdmin = email === "admin@vite-gourmand.fr" || u.id === 1;
-const isEmploye = email === "employe@vite-gourmand.fr";
-const isStaff = isAdmin || isEmploye;
+// le rôle vient du back (cookie posé à la connexion), plus de test sur les emails
+const role = getRole();
+const isAdmin = role === "admin";
+const isStaff = role === "admin" || role === "employe";
 
 const { ok, data: m } = await api.get("/menus/" + encodeURIComponent(getParam("id") ?? ""));
 
