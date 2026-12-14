@@ -133,29 +133,86 @@ champ("cmd-date").addEventListener("change", () => {
 });
 majMenu();
 
+// Remplace tout l'ancien champ("form-commande").addEventListener("submit", ...)
+let envoiEnCours = false;
+
 champ("form-commande").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (envoiEnCours) return; // 2e Entrée ignorée
+
     const m = menuChoisi();
-    const jourChoisi = new Date(champ("cmd-date").value).getDay();
-    const horaireChoisi = HORAIRES[jourChoisi];
-    const heureChoisie = champ("cmd-heure").value;
-    if (!horaireChoisi) return afficherMessage(zone, "Nous sommes fermés le dimanche, choisissez un autre jour.");
-    if (!heureChoisie || heureChoisie < horaireChoisi.ouverture || heureChoisie > horaireChoisi.fermeture) return afficherMessage(zone, "Choisissez une heure entre " + horaireChoisi.ouverture + " et " + horaireChoisi.fermeture + ", nous sommes fermés à " + (heureChoisie || "cette heure-là") + ".");
     const nb = +champ("cmd-nb").value;
+    const heureChoisie = champ("cmd-heure").value;
+    const horaireChoisi = HORAIRES[new Date(champ("cmd-date").value).getDay()];
+
+    // Vérifications des horaires
+    if (!horaireChoisi) {
+        return afficherMessage(zone, "Nous sommes fermés le dimanche, choisissez un autre jour.");
+    }
+    if (!heureChoisie || heureChoisie < horaireChoisi.ouverture || heureChoisie > horaireChoisi.fermeture) {
+        return afficherMessage(
+            zone,
+            "Choisissez une heure entre " + horaireChoisi.ouverture + " et " + horaireChoisi.fermeture + ", nous sommes fermés à " + (heureChoisie || "cette heure-là") + ".",
+        );
+    }
+
+    // Vérifications des champs
     const verifs = [
         valider(champ("cmd-gsm"), REGEX_GSM.test(champ("cmd-gsm").value.trim()), "Numéro de GSM invalide."),
         valider(champ("cmd-adresse"), champ("cmd-adresse").value.trim().length >= 5, "L'adresse est obligatoire."),
         valider(champ("cmd-cp"), REGEX_CP.test(champ("cmd-cp").value.trim()), "Code postal invalide."),
         valider(champ("cmd-ville"), champ("cmd-ville").value.trim().length >= 2, "La ville est obligatoire."),
         valider(champ("cmd-menu"), !!m, "Choisissez un menu."),
-        valider(champ("cmd-heure"), champ("cmd-heure").value !== "", "Choisissez une heure de livraison."),
-        valider(champ("cmd-date"), !!m && champ("cmd-date").value >= dateMin(m), m ? "Ce menu se commande au moins " + m.delai_jours + " jours à l'avance." : "Choisissez d'abord un menu."),
-        valider(champ("cmd-nb"), !!m && Number.isInteger(nb) && nb >= m.nombre_personne_minimum, m ? "Minimum " + m.nombre_personne_minimum + " personnes pour ce menu." : "Choisissez d'abord un menu."),
+        valider(champ("cmd-heure"), heureChoisie !== "", "Choisissez une heure de livraison."),
+        valider(
+            champ("cmd-date"),
+            !!m && champ("cmd-date").value >= dateMin(m),
+            m ? "Ce menu se commande au moins " + m.delai_jours + " jours à l'avance." : "Choisissez d'abord un menu.",
+        ),
+        valider(
+            champ("cmd-nb"),
+            !!m && Number.isInteger(nb) && nb >= m.nombre_personne_minimum,
+            m ? "Minimum " + m.nombre_personne_minimum + " personnes pour ce menu." : "Choisissez d'abord un menu.",
+        ),
     ];
     const lu = champ("cmd-lu").checked;
     champ("cmd-lu-erreur").textContent = lu ? "" : "Vous devez confirmer avoir lu les conditions du menu.";
-    if (!verifs.every(Boolean) || !lu) return afficherMessage(zone, "Merci de corriger les champs en rouge.");
-    const { ok, data } = await api.post("/commandes", { menu_id: m.id, nombre_personne: nb, date_prestation: champ("cmd-date").value, heure_livraison: champ("cmd-heure").value, adresse: champ("cmd-adresse").value.trim(), cp: champ("cmd-cp").value.trim(), ville: champ("cmd-ville").value.trim(), km: calculerKm(), pret_materiel: champ("cmd-materiel").checked });
-    if (!ok) return afficherMessage(zone, data.message ?? "La commande a échoué.");
-    window.aller("/mes-commandes?nouvelle=" + encodeURIComponent(data.numero));
+    if (!verifs.every(Boolean) || !lu) {
+        return afficherMessage(zone, "Merci de corriger les champs en rouge.");
+    }
+
+    // Envoi , on bloque le formulaire pendant la requête
+    envoiEnCours = true;
+    const bouton = e.submitter ?? champ("form-commande").querySelector("[type=submit]");
+    if (bouton) bouton.disabled = true;
+
+    let reussi = false;
+    try {
+        const { ok, data } = await api.post("/commandes", {
+            menu_id: m.id,
+            nombre_personne: nb,
+            date_prestation: champ("cmd-date").value,
+            heure_livraison: heureChoisie,
+            adresse: champ("cmd-adresse").value.trim(),
+            cp: champ("cmd-cp").value.trim(),
+            ville: champ("cmd-ville").value.trim(),
+            km: calculerKm(),
+            pret_materiel: champ("cmd-materiel").checked,
+        });
+        if (!ok) {
+            afficherMessage(zone, data?.message ?? "La commande a échoué.");
+            return;
+        }
+        reussi = true;
+        window.aller("/mes-commandes?nouvelle=" + encodeURIComponent(data.numero));
+    } catch (err) {
+        console.error("Commande :", err);
+        afficherMessage(zone, "Serveur injoignable, réessayez plus tard.");
+    } finally {
+        // En cas de succès, on reste bloqué jusqu'au changement de page
+        if (!reussi) {
+            envoiEnCours = false;
+            if (bouton) bouton.disabled = false;
+        }
+    }
 });

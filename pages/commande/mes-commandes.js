@@ -1,6 +1,5 @@
 import { api } from "/assets/js/api.js";
-import { euro, dateFR, dateHeureFR, valider, afficherMessage, etoiles, estBordeaux, dateISO, getParam, REGEX_CP } from "/assets/js/script.js";
-
+import { euro, dateFR, dateHeureFR, valider, afficherMessage, etoiles, dateISO, getParam, REGEX_CP, calculerKmCp } from "/assets/js/script.js";
 const liste = document.getElementById("liste");
 const msg = document.getElementById("msg");
 const modeleCarte = document.getElementById("commande-card-template");
@@ -169,7 +168,7 @@ liste.addEventListener("submit", async (e) => {
             valider(v("e-nb"), +v("e-nb").value >= +v("e-nb").min, "Minimum " + v("e-nb").min + " personnes."),
         ];
         if (!verifs.every(Boolean)) return;
-        const { ok, data } = await api.put("/commandes/" + id, { adresse: v("e-adresse").value.trim(), cp: v("e-cp").value.trim(), ville: v("e-ville").value.trim(), km: estBordeaux(v("e-ville").value) ? 0 : +v("e-km").value || 0, date_prestation: v("e-date").value, heure_livraison: v("e-heure").value, nombre_personne: +v("e-nb").value, pret_materiel: v("e-mat").checked });
+        const { ok, data } = await api.put("/commandes/" + id, { adresse: v("e-adresse").value.trim(), cp: v("e-cp").value.trim(), ville: v("e-ville").value.trim(), km: calculerKmCp(v("e-cp").value, v("e-ville").value), date_prestation: v("e-date").value, heure_livraison: v("e-heure").value, nombre_personne: +v("e-nb").value, pret_materiel: v("e-mat").checked });
         afficherMessage(msg, ok ? "Commande modifiée." : data?.message ?? "Modification impossible.", ok ? "success" : "danger");
         charger();
     }
