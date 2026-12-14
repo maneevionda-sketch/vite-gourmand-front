@@ -59,11 +59,11 @@ Puis ouvrir : http://localhost:3000
 
 ## Comptes de test
 
-| Rôle                  | Email                    | Mot de passe         |
-| --------------------- | ------------------------ | -------------------- |
-| Administrateur (José) | admin@vite-gourmand.fr   | Admin!2026-vg        |
-| Employé (Camille)     | employe@vite-gourmand.fr | Employe!2026-vg      |
-| Utilisateur (Sophie)  | client@vite-gourmand.fr  | Client!2026-vg       |
+| Rôle                  | Email                    |
+| --------------------- | ------------------------ |
+| Administrateur (José) | admin@vite-gourmand.fr   |
+| Employé (Camille)     | employe@vite-gourmand.fr |
+| Utilisateur (Sophie)  | client@vite-gourmand.fr  |
 
 
 ## Parcours à tester
@@ -75,19 +75,6 @@ Puis ouvrir : http://localhost:3000
 | Employé      | Voir les commandes, changer les statuts, gérer les menus     |
 | Admin        | Créer un employé, voir le graphique et le chiffre d'affaires |
 | Contact      | Envoyer un message                                           |
-
-## Routes
-
-| Route | Elle sert à quoi                                    |
-| -------------------------------- | ------------------------ |
-| POST /auth/register, /auth/login | S'inscrire, se connecter |
-| GET /menus                       | Voir les menus           |
-| GET /menus/:id                   | Voir un menu             |
-| POST /commandes                  | Commander                |
-| GET /commandes/mes               | Voir mes commandes       |
-| POST /avis                       | Donner un avis           |
-| POST /contact                    | Envoyer un message       |
-| GET /admin/stats/menus           | Voir le graphique        |
 
 ## Règles
 
@@ -103,7 +90,7 @@ Puis ouvrir : http://localhost:3000
 
 | Dossier | Il y a quoi            |
 | ------- | ---------------------- |
-| router/ | Les routes             |
+| router/ | La navigation des pages|
 | pages/  | Les pages              |
 | assets/ | scss, js, images, docs |
 
