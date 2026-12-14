@@ -35,13 +35,7 @@ export function getUser() {
 }
 
 export function getRole() {
-    try {
-        const u = JSON.parse(localStorage.getItem("vg_user") || "{}");
-        const email = String(u.email || "").toLowerCase();
-        if (email === "admin@vite-gourmand.fr" || u.id === 1) return "admin";
-        if (email === "employe@vite-gourmand.fr") return "employe";
-        if (email) return "utilisateur";
-    } catch (e) { }
+    //le rôle vient du back (cookie posé à la connexion), plus de test sur les emails
     const role = getCookie("role");
     return getToken() && ROLES.has(role) ? role : "disconnected";
 }

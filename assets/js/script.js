@@ -111,3 +111,30 @@ export function init() {
         if (e.target.tagName === "IMG" && e.target.src !== PLACEHOLDER) e.target.src = PLACEHOLDER;
     }, true);
 }
+
+// Distance de livraison estimée à partir du code postal (Bordeaux = 0)
+const DISTANCES_CP = {
+    "33000": 0,  // Bordeaux centre
+    "33100": 3,  // Bordeaux Bastide
+    "33200": 4,  // Bordeaux Caudéran
+    "33300": 4,  // Bordeaux Chartrons
+    "33130": 5,  // Bègles
+    "33150": 6,  // Cenon
+    "33270": 8,  // Floirac
+    "33370": 9,  // Artigues-près-Bordeaux
+    "33400": 6,  // Talence
+    "33520": 8,  // Bruges
+    "33600": 7,  // Pessac
+    "33700": 10, // Mérignac
+    "33160": 10, // Saint-Médard-en-Jalles
+    "33170": 11, // Gradignan
+    "33140": 10, // Villenave-d'Ornon
+    "33320": 9,  // Eysines
+    "33560": 12, // Carbon-Blanc
+    "default": 15 // Tous les autres
+};
+
+export function calculerKmCp(cp, ville) {
+    if (estBordeaux(ville)) return 0;
+    return DISTANCES_CP[String(cp).trim()] ?? DISTANCES_CP["default"];
+}
