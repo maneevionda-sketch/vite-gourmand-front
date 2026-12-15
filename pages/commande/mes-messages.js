@@ -22,7 +22,7 @@ async function afficher() {
 
     if (estPersonnel) {
         // Camille voit les messages REÇUS en base
-        const reponse = await fetch('http://localhost:8000/api/contact', {
+        const reponse = await fetch('https://vite-gourmand-back-production.up.railway.app/api/contact', {
             headers: { 'Authorization': 'Bearer ' + getToken() }
         });
         if (!reponse.ok) {
