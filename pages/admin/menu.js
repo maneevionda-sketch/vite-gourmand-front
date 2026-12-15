@@ -5,7 +5,7 @@ import { esc, euro, valider, afficherMessage, THEMES, REGIMES, TYPES_PLAT } from
 import { getToken } from "/assets/js/auth.js";
 
 // Adresse du back pour l'upload
-const UPLOAD_URL = "http://localhost:8000/upload.php";
+const UPLOAD_URL = "https://vite-gourmand-back-production.up.railway.app";
 const TEXTE_AUCUNE_PHOTO = "Choisis une photo, elle sera envoyée dans assets/images toute seule.";
 const REGEX_IMAGE = /^[\w .-]+\.(jpg|jpeg|png|webp)$/i;
 
