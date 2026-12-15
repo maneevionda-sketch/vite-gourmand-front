@@ -2,7 +2,7 @@ import { getToken } from "./auth.js";
 import { mock } from "./mock.js";
 
 export const USE_API = true;
-export const API_URL = "http://localhost:8000/api";
+export const API_URL = "https://vite-gourmand-back-production.up.railway.app/";
 
 //appel générique , renvoie toujours { ok, status, data }
 export async function appel(methode, chemin, corps = null) {
