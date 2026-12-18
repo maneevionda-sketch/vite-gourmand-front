@@ -8,8 +8,11 @@ const { ok, data } = await api.get("/menus");
 
 if (ok) {
     zone.replaceChildren();
+    const vues = new Set();
     for (const m of data) {
         for (const img of m.images) {
+            if (vues.has(img)) continue;
+            vues.add(img);
             const copie = modele.content.cloneNode(true);
             const lien = copie.querySelector(".galerie-lien");
             lien.href = "/menu-detail?id=" + encodeURIComponent(m.id);
