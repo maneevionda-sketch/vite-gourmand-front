@@ -1,5 +1,5 @@
 import { api } from "/assets/js/api.js";
-import { euro, getParam, TYPES_PLAT } from "/assets/js/script.js";
+import { euro, getParam, imageUrl, TYPES_PLAT } from "/assets/js/script.js";
 import { getRole } from "/assets/js/auth.js";
 
 const zone = document.getElementById("detail");
@@ -42,7 +42,7 @@ if (!ok) {
     const item = copie.querySelector(".carousel-item");
     if (i === 0) item.classList.add("active");
     const photo = copie.querySelector("img");
-    photo.src = "/assets/images/" + img;
+    photo.src = imageUrl(img);
     photo.alt = m.titre + " - photo " + (i + 1);
     inner.appendChild(copie);
   });

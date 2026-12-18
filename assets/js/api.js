@@ -2,7 +2,10 @@ import { getToken } from "./auth.js";
 import { mock } from "./mock.js";
 
 export const USE_API = true;
-export const API_URL = "https://vite-gourmand-back-production.up.railway.app";
+export const API_URL =
+    location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? 'http://localhost:8000'
+        : 'https://vite-gourmand-back-production.up.railway.app';
 
 //appel générique , renvoie toujours { ok, status, data }
 export async function appel(methode, chemin, corps = null) {

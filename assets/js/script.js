@@ -13,7 +13,8 @@ export const dateFR = (iso) => new Date(iso).toLocaleDateString("fr-FR");
 export const dateHeureFR = (iso) => new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 export const dateISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const getParam = (nom) => new URLSearchParams(window.location.search).get(nom);
-export const imageUrl = (nom) => "/assets/images/" + nom;
+const API_BASE = location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:8000' : 'https://vite-gourmand-back-production.up.railway.app';
+export const imageUrl = (nom) => nom ? API_BASE + '/image.php?fichier=' + encodeURIComponent(nom) : '';
 export const etoiles = (n) => "★".repeat(n) + "☆".repeat(5 - n);
 
 // Règles de validation

@@ -1,12 +1,12 @@
 // Gestion des menus et des plats - page admin
 // 1) menus + photos, 2) plats, 3) envoi des photos vers upload.php
-import { api } from "/assets/js/api.js";
-import { esc, euro, valider, afficherMessage, THEMES, REGIMES, TYPES_PLAT } from "/assets/js/script.js";
+import { api, API_URL } from "/assets/js/api.js";
+import { esc, euro, imageUrl, valider, afficherMessage, THEMES, REGIMES, TYPES_PLAT } from "/assets/js/script.js";
 import { getToken } from "/assets/js/auth.js";
 
 // Adresse du back pour l'upload
-const UPLOAD_URL = "https://vite-gourmand-back-production.up.railway.app";
-const TEXTE_AUCUNE_PHOTO = "Choisis une photo, elle sera envoyée dans assets/images toute seule.";
+const UPLOAD_URL = API_URL;
+const TEXTE_AUCUNE_PHOTO = "Choisis une photo, elle sera enregistrée en base de données.";
 const REGEX_IMAGE = /^[\w .-]+\.(jpg|jpeg|png|webp)$/i;
 
 const champ = (id) => document.getElementById(id);
@@ -76,7 +76,7 @@ function afficherPhotosExistantes() {
   zone.innerHTML = imagesExistantes
     .map(
       (nom, index) => `<div>
-<img src="/assets/images/${esc(nom)}" width="120" alt="${esc(nom)}">
+<img src="${imageUrl(nom)}" width="120" alt="${esc(nom)}">
 <br>
 <small>${index === 0 ? "Couverture" : "Photo " + (index + 1)}<br>${esc(nom)}</small>
 <br>
