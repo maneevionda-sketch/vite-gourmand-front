@@ -103,4 +103,4 @@ Les photos des menus viennent de la base de données, servies par image.php.
 | 4     | npm start                                       |
 | 5     | Tester en ligne                                 |
 
-Hébergeur : _à compléter_
+Hébergeur : Vercel. Déploiement automatique à chaque push sur main.
