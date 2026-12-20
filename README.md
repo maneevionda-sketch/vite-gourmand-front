@@ -5,12 +5,12 @@ C'est la partie qu'on voit dans le navigateur.
 
 ## Liens
 
-| Quoi              | Lien          |
-| ----------------- | ------------- |
-| Site en ligne     | _à compléter_ |
-| API en ligne      | _à compléter_ |
+| Quoi              | Lien                                                                              |
+| ----------------- | --------------------------------------------------------------------------------- |
+| Site en ligne     | https://vite-gourmand-front-six.vercel.app                                        |
+| API en ligne      | https://vite-gourmand-back-production.up.railway.app                              |
 | Dépôt back-end    | https://github.com/maneevionda-sketch/vite-gourmand-back.git                      |
-| Gestion de projet | _à compléter_ |
+| Gestion de projet | https://trello.com/b/Pbu2uLdf/developpement-du-site-vite-gourmand                 |
 | Maquette Figma    | https://www.figma.com/proto/ZkJjnfrUHe1b76mjhjsjln/Vite---Gourmand?node-id=3311-2 |
 
 ## Git
@@ -50,12 +50,11 @@ Jamais feature/... directement dans main.
 
 Puis ouvrir : http://localhost:3000
 
-## Avec ou sans le back
+## Adresse de l'API et photos
 
-| Mode         | On met quoi     |
-| ------------ | --------------- |
-| Avec le back | USE_API = true  |
-| Sans le back | USE_API = false |
+L'adresse de l'API se choisit toute seule dans api.js :
+sur localhost elle prend le back local, en ligne elle prend Railway.
+Les photos des menus viennent de la base de données, servies par image.php.
 
 ## Comptes de test
 
