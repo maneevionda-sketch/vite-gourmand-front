@@ -1,5 +1,6 @@
 import { getUser, getRole, getToken } from "/assets/js/auth.js";
-import { lireMessages, majBadgeMessages } from "/assets/js/messages.js";
+import { API_URL } from "/assets/js/api.js";
+import { lireMessages, ecrireMessages, majBadgeMessages } from "/assets/js/messages.js";
 
 const liste = document.getElementById("liste");
 const msg = document.getElementById("msg");
@@ -22,7 +23,7 @@ async function afficher() {
 
     if (estPersonnel) {
         // Camille voit les messages REÇUS en base
-        const reponse = await fetch('https://vite-gourmand-back-production.up.railway.app/api/contact', {
+        const reponse = await fetch(API_URL + '/api/contact', {
             headers: { 'Authorization': 'Bearer ' + getToken() }
         });
         if (!reponse.ok) {
@@ -30,6 +31,7 @@ async function afficher() {
             return;
         }
         const data = await reponse.json();
+        ecrireMessages(lireMessages().map((m) => ({ ...m, lu: true })));
         visibles = (data.messages || []).map(m => ({ ...m, date: m.date_message, sens: "Reçu" }));
     } else {
         // Cliente voit les messages qu'ELLE a envoyés, gardés en localStorage
