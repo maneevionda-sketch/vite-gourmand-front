@@ -78,14 +78,3 @@ export function showAndHideElementsForRoles() {
     const user = getUser();
     document.querySelectorAll("[data-nom-utilisateur]").forEach((el) => (el.textContent = user ? user.prenom : ""));
 }
-
-// Cacher Gérer les menus avec du CSS qui reste, même si le header se recharge
-if (getRole() !== "admin") {
-    let s = document.getElementById("hide-admin-menus");
-    if (!s) {
-        s = document.createElement("style");
-        s.id = "hide-admin-menus";
-        s.textContent = 'a[href="/admin-menus"] { display: none !important; }';
-        document.head.appendChild(s);
-    }
-}
