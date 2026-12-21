@@ -5,7 +5,7 @@ import { esc, euro, imageUrl, valider, afficherMessage, THEMES, REGIMES, TYPES_P
 import { getToken } from "/assets/js/auth.js";
 
 // Adresse du back pour l'upload
-const UPLOAD_URL = API_URL;
+const UPLOAD_URL = API_URL + "/upload.php";
 const TEXTE_AUCUNE_PHOTO = "Choisis une photo, elle sera enregistrée en base de données.";
 const REGEX_IMAGE = /^[\w .-]+\.(jpg|jpeg|png|webp)$/i;
 
