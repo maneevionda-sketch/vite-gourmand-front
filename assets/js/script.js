@@ -49,6 +49,7 @@ export function afficherMessage(conteneur, texte, type = "danger") {
     alerte.setAttribute("role", "alert");
     alerte.textContent = texte;
     conteneur.replaceChildren(alerte);
+        alerte.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 // Prix d'une commande (le back refait le même calcul)
