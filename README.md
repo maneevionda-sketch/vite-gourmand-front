@@ -9,7 +9,8 @@ C'est la partie qu'on voit dans le navigateur.
 | ----------------- | --------------------------------------------------------------------------------- |
 | Site en ligne     | https://vite-gourmand-front-six.vercel.app                                        |
 | API en ligne      | https://vite-gourmand-back-production.up.railway.app                              |
-| Dépôt back-end    | https://github.com/maneevionda-sketch/vite-gourmand-back.git                      |
+| Dépôt front-end   | https://github.com/maneevionda-sketch/vite-gourmand-front                         |
+| Dépôt back-end    | https://github.com/maneevionda-sketch/vite-gourmand-back                          |
 | Gestion de projet | https://trello.com/b/Pbu2uLdf/developpement-du-site-vite-gourmand                 |
 | Maquette Figma    | https://www.figma.com/proto/ZkJjnfrUHe1b76mjhjsjln/Vite---Gourmand?node-id=3311-2 |
 
@@ -95,12 +96,11 @@ Les photos des menus viennent de la base de données, servies par image.php.
 
 ## Déploiement
 
-| Étape | On fait quoi                                    |
-| ----- | ----------------------------------------------- |
-| 1     | Déployer le back d'abord                        |
-| 2     | Dans api.js : USE_API = true + adresse de l'API |
-| 3     | npm run sass                                    |
-| 4     | npm start                                       |
-| 5     | Tester en ligne                                 |
+| Étape | On fait quoi                                              |
+| ----- | --------------------------------------------------------- |
+| 1     | Déployer le back d'abord (Railway)                        |
+| 2     | Vérifier que api.js prend l'adresse de l'API en ligne     |
+| 3     | Push sur main, Vercel déploie tout seul                   |
+| 4     | Tester en ligne                                           |
 
 Hébergeur : Vercel. Déploiement automatique à chaque push sur main.
