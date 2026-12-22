@@ -45,20 +45,21 @@ async function afficher() {
         return;
     }
 
-    [...visibles].reverse().forEach((m) => {
+    // Plus récents en haut, comme une boîte mail
+    [...visibles].sort((a, b) => new Date(b.date) - new Date(a.date)).forEach((m) => {
         const carte = template.content.cloneNode(true);
         carte.querySelector(".message-titre").textContent = m.titre;
         carte.querySelector(".message-email").textContent = estPersonnel ? `De : ${m.email}` : m.email;
         carte.querySelector(".message-description").textContent = m.description;
         carte.querySelector(".message-date").textContent = m.date;
-        carte.querySelector(".message-sens").textContent = m.sens;
-        carte.querySelector(".message-sens").className = m.sens === "Reçu" ? "badge bg-success message-sens" : "badge bg-primary message-sens";
+        const recent = (Date.now() - new Date(m.date).getTime()) < 48 * 60 * 60 * 1000;
+        carte.querySelector(".message-sens").textContent = estPersonnel && recent ? "Nouveau" : m.sens;
+        carte.querySelector(".message-sens").className = estPersonnel && recent ? "badge bg-warning text-dark message-sens" : m.sens === "Reçu" ? "badge bg-success message-sens" : "badge bg-primary message-sens";
 
         if (estPersonnel) {
             carte.querySelector(".message-btn-repondre").href =
                 `mailto:${m.email}?subject=${encodeURIComponent("Re: " + m.titre)}`;
         } else {
-            // une cliente ne répond pas à son propre message
             carte.querySelector(".message-btn-repondre").remove();
         }
         carte.querySelector(".message-btn-supprimer")?.remove();
