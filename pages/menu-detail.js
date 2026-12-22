@@ -117,7 +117,7 @@ if (!ok) {
   ligne.appendChild(colInfo);
   zone.replaceChildren(ligne);
 
-  // Conditions : le HTML est dans le template conditions-template, le JS remplit seulement les textes
+  // Conditions , le HTML est dans le template conditions-template, le JS remplit seulement les textes
   if (conditionsModele) {
     const copieCond = conditionsModele.content.cloneNode(true);
     copieCond.querySelector(".conditions-texte").textContent = m.conditions;
@@ -166,10 +166,11 @@ if (!ok) {
   }
   zone.appendChild(platsWrap);
 
-  // Bouton Modifier : visible seulement pour l'admin
+  // Bouton Modifier , visible pour l'employé et l'admin
   const btnModifier = document.getElementById("btn-modifier-detail");
-  if (btnModifier && isAdmin) {
+  if (btnModifier && isStaff) {
     btnModifier.classList.remove("d-none");
     btnModifier.href = "/admin-menus?edit=" + m.id;
   }
 }
+
